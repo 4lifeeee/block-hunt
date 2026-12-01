@@ -12,4 +12,4 @@ Before players are moved to the start, the organizer confirms that their invento
 
 [Source, commands and LAN setup](https://github.com/4lifeeee/block-hunt) · [MIT License](https://github.com/4lifeeee/block-hunt/blob/main/LICENSE)
 
-Created by 4life. OpenAI Codex assisted with development, testing and documentation.
+Created by 4life.

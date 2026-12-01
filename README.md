@@ -8,7 +8,7 @@
 
 Block Hunt is a competitive survival minigame for Minecraft Java Edition. At the start of each round, every player gets the same three random targets. Find a way to get all three into your inventory before anyone else does.
 
-[Download the latest release](https://github.com/4lifeeee/block-hunt/releases/latest) · [Changelog](CHANGELOG.md) · [Русская версия](#на-русском)
+[Download the latest release](https://github.com/4lifeeee/block-hunt/releases/latest) · [Changelog](CHANGELOG.md)
 
 ## How a round works
 
@@ -93,43 +93,4 @@ The Gradle build runs six unit tests for goal selection, Mixed difficulty, inval
 
 ## Credits and license
 
-Block Hunt by 4life is by **4life** and released under the [MIT License](LICENSE). OpenAI Codex assisted with implementation, automated testing, documentation and release preparation.
-
-## На русском
-
-**Block Hunt by 4life** — соревновательная мини-игра для Minecraft Java Edition. Всем участникам выпадают одинаковые три случайные цели. Побеждает тот, у кого первым оказываются в личном инвентаре все три предмета. Если несколько игроков успели за один серверный тик, победа общая.
-
-### Игра и интерфейс
-
-Организатор выбирает минимум двух игроков и подтверждает очистку их инвентарей. Игроки начинают рядом с ним в режиме выживания, с восстановленными здоровьем и сытостью. После пятисекундного отсчёта открываются цели и запускается таймер. Предметы можно добывать, крафтить, получать через торговлю и забирать у соперников. Если цель потеряна, потрачена или передана, она перестаёт засчитываться. После смерти вещи выпадают, а игрок остаётся в раунде. Переподключение к тому же раунду сохраняет участие.
-
-Доступны сложности **Easy**, **Normal** (по умолчанию), **Hard** и **Extreme**. В каждой игре выбираются три предмета из своего списка. **Mixed** даёт по одной цели из Easy, Normal и Hard. PvP изначально включено. По желанию можно включить компас, который указывает на ближайшего живого соперника в том же измерении. Такой компас сам не считается целью.
-
-В HUD сверху видны таймер и три цели, справа — участники, прогресс и победы. Когда игрок получает цель, в чате появляется его ник и название предмета на языке клиента. Через меню организатора можно выбрать участников и настройки, запустить, остановить раунд или начать реванш.
-
-### Команды
-
-| Команда | Действие |
-| --- | --- |
-| `/blockhunt` | Открыть меню организатора. |
-| `/blockhunt start` | Запросить запуск с очисткой инвентарей. |
-| `/blockhunt start confirm` | Подтвердить запрос на запуск. |
-| `/blockhunt stop` | Остановить раунд. |
-| `/blockhunt restart` | Запросить реванш с новым набором целей. |
-| `/blockhunt restart confirm` | Подтвердить запрос на реванш. |
-| `/blockhunt difficulty <easy\|normal\|hard\|extreme\|mixed>` | Выбрать сложность между раундами. |
-| `/blockhunt pvp <on\|off>` | Включить или выключить PvP между участниками. |
-| `/blockhunt compass <on\|off>` | Включить или выключить компас между раундами. |
-| `/blockhunt resetstats` | Сбросить счёт побед для этого мира. |
-| `/blockhunt help` | Показать список команд. |
-
-### Установка и LAN
-
-1. Нужны **Minecraft Java Edition 1.21.1**, **Java 21**, **Fabric Loader 0.20.1** и [**Fabric API 0.116.18+1.21.1**](https://www.curseforge.com/minecraft/mc-mods/fabric-api/files/9527610). Подходят и более новые совместимые версии загрузчика и API для Minecraft 1.21.1.
-2. Скачайте `block-hunt-1.0.0.jar` из [релизов GitHub](https://github.com/4lifeeee/block-hunt/releases/latest). Положите его вместе с Fabric API в папку `mods` у хоста или сервера и каждого участника. Для macOS и Windows используется один JAR.
-3. Хост открывает одиночный мир и выбирает **Открыть для сети** в меню паузы. Друзья подключаются через **Сетевая игра** или напрямую по локальному IP и порту из чата хоста.
-4. Владелец мира выполняет `/blockhunt`, выбирает игроков и подтверждает запуск. На выделенном сервере для управления нужны права оператора уровня 2 или выше.
-
-Для сборки установите JDK 21 и выполните `./gradlew clean build` на macOS или Linux либо `.\gradlew.bat clean build` в PowerShell. Готовый файл находится в `build/libs/block-hunt-1.0.0.jar`.
-
-Автор — **4life**. Лицензия — [MIT](LICENSE). OpenAI Codex помогал с реализацией, автоматическими тестами, документацией и подготовкой релиза.
+Block Hunt by 4life is by **4life** and released under the [MIT License](LICENSE).
