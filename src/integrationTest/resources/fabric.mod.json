@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "id": "blockhunt_qa",
+  "version": "1.0.0",
+  "name": "Block Hunt Integration Test",
+  "environment": "client",
+  "entrypoints": {
+    "client": ["life.four.blockhunt.qa.LanIntegration"]
+  },
+  "depends": {"blockhunt": "*"}
+}

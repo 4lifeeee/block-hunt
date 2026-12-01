@@ -1,0 +1,90 @@
+plugins {
+    id 'fabric-loom' version "${loom_version}"
+    id 'maven-publish'
+}
+
+version = project.mod_version
+group = project.maven_group
+
+base { archivesName = project.archives_base_name }
+
+loom { splitEnvironmentSourceSets() }
+
+sourceSets {
+    integrationTest {
+        compileClasspath += sourceSets.client.compileClasspath + sourceSets.client.output + sourceSets.main.output
+        runtimeClasspath += sourceSets.client.runtimeClasspath + sourceSets.client.output + sourceSets.main.output
+    }
+}
+
+loom {
+    mods {
+        blockhunt {
+            sourceSet sourceSets.main
+            sourceSet sourceSets.client
+        }
+        blockhunt_qa {
+            sourceSet sourceSets.integrationTest
+        }
+    }
+    runs {
+        qaHost {
+            client()
+            source sourceSets.integrationTest
+            runDir 'run/qa-host'
+            programArgs '--username', 'HuntHost', '--width', '960', '--height', '540'
+            vmArgs '-Xmx1200m', '-Dblockhunt.qa=host'
+        }
+        qaGuest {
+            client()
+            source sourceSets.integrationTest
+            runDir 'run/qa-guest'
+            programArgs '--username', 'HuntGuest', '--width', '800', '--height', '450'
+            vmArgs '-Xmx1200m', '-Dblockhunt.qa=guest'
+        }
+        qaLate {
+            client()
+            source sourceSets.integrationTest
+            runDir 'run/qa-late'
+            programArgs '--username', 'HuntLate', '--width', '640', '--height', '360'
+            vmArgs '-Xmx900m', '-Dblockhunt.qa=late'
+        }
+    }
+}
+
+repositories { mavenCentral() }
+
+dependencies {
+    minecraft "com.mojang:minecraft:${project.minecraft_version}"
+    mappings "net.fabricmc:yarn:${project.yarn_mappings}:v2"
+    modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
+    modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
+    if (providers.gradleProperty('qaRandomAllJar').isPresent()) {
+        modLocalRuntime files(providers.gradleProperty('qaRandomAllJar').get())
+    }
+}
+
+dependencies {
+    clientImplementation sourceSets.main.output
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.11.4'
+}
+
+test { useJUnitPlatform() }
+check.dependsOn integrationTestClasses
+
+processResources {
+    inputs.property 'version', project.version
+    filesMatching('fabric.mod.json') { expand 'version': project.version }
+}
+
+tasks.withType(JavaCompile).configureEach { options.release = 21 }
+
+java {
+    withSourcesJar()
+    sourceCompatibility = JavaVersion.VERSION_21
+    targetCompatibility = JavaVersion.VERSION_21
+}
+
+jar {
+    from('LICENSE') { rename { "${it}_${project.base.archivesName.get()}" } }
+}

@@ -1,0 +1,1 @@
+A Fabric survival minigame where friends race to collect the same three random items. Play on LAN or a dedicated server, with five difficulty options and optional opponent tracking.

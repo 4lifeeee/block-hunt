@@ -1,0 +1,62 @@
+# Gradle and Java outputs
+.gradle/
+.gradle-user-home/
+build/
+out/
+target/
+*.class
+*.jar
+!gradle/wrapper/gradle-wrapper.jar
+
+# Local Minecraft instances and test worlds
+/run/
+/runs/
+/saves/
+/world/
+/world_nether/
+/world_the_end/
+/logs/
+/crash-reports/
+/screenshots/
+/config/
+/mods/
+/server.properties
+/eula.txt
+/ops.json
+/whitelist.json
+/banned-ips.json
+/banned-players.json
+/usercache.json
+*.log
+*.hprof
+
+# IDE and local tooling
+.idea/
+.vscode/
+.settings/
+.classpath
+.project
+*.iml
+/.codex/
+/local.properties
+.env
+.env.*
+!.env.example
+*.jks
+*.keystore
+*.p12
+*.pem
+
+# macOS and Windows
+.DS_Store
+.AppleDouble
+.Spotlight-V100
+.Trashes
+._*
+Thumbs.db
+Desktop.ini
+
+# Editor temporary files
+*.swp
+*.tmp
+*~
